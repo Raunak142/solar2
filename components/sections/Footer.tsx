@@ -31,8 +31,12 @@ const Footer = () => {
             {/* Logo */}
             <div className="flex items-center gap-3 mb-6">
               <div className="flex flex-col gap-1 w-8">
-                <span className="h-1.5 w-full bg-blue-600 rounded-full"></span>
-                <span className="h-1.5 w-full bg-blue-600 rounded-full"></span>
+                <span
+              className="text-2xl font-bold w-full text-blue-600 rounded-ful"
+            >
+              ☰
+            </span>
+                
               </div>
               <span className="text-2xl font-bold text-gray-900 tracking-tight">
                 Energy Max

@@ -4,14 +4,14 @@ import ScrollReveal from "@/components/ui/ScrollReveal";
 
 const About = () => {
   const partners = [
-    "Gretta",
-    "ALL RENO",
-    "Chema",
-    "Premium",
-    "SolarTech",
-    "GreenWave",
-    "EcoEnergy",
-    "SunPower",
+    { name: "SolarTech", icon: "☀️", style: "font-bold tracking-tight" },
+    { name: "GreenWave", icon: "🌿", style: "font-semibold italic" },
+    { name: "EcoEnergy", icon: "⚡", style: "font-bold tracking-wide" },
+    { name: "SunPower", icon: "🔆", style: "font-semibold" },
+    { name: "CleanGrid", icon: "🔋", style: "font-bold tracking-tight" },
+    { name: "BrightFuture", icon: "✨", style: "font-medium italic" },
+    { name: "PowerHouse", icon: "🏠", style: "font-bold" },
+    { name: "NexGen Solar", icon: "🌞", style: "font-semibold tracking-wide" },
   ];
 
   return (
@@ -107,10 +107,13 @@ const About = () => {
               {partners.map((partner, index) => (
                 <div
                   key={`first-${index}`}
-                  className="flex items-center justify-center px-8 min-w-[150px]"
+                  className="flex items-center justify-center gap-2 px-10 min-w-[180px]"
                 >
-                  <span className="text-xl font-semibold text-gray-800 whitespace-nowrap">
-                    {partner}
+                  <span className="text-2xl">{partner.icon}</span>
+                  <span
+                    className={`text-xl text-gray-700 whitespace-nowrap ${partner.style}`}
+                  >
+                    {partner.name}
                   </span>
                 </div>
               ))}
@@ -118,10 +121,13 @@ const About = () => {
               {partners.map((partner, index) => (
                 <div
                   key={`second-${index}`}
-                  className="flex items-center justify-center px-8 min-w-[150px]"
+                  className="flex items-center justify-center gap-2 px-10 min-w-[180px]"
                 >
-                  <span className="text-xl font-semibold text-gray-800 whitespace-nowrap">
-                    {partner}
+                  <span className="text-2xl">{partner.icon}</span>
+                  <span
+                    className={`text-xl text-gray-700 whitespace-nowrap ${partner.style}`}
+                  >
+                    {partner.name}
                   </span>
                 </div>
               ))}

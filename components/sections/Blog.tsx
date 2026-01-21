@@ -1,8 +1,61 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import ScrollReveal from "@/components/ui/ScrollReveal";
+
+// VideoCard component for hover-to-play functionality
+const VideoCard = ({ video, title }: { video: string; title: string }) => {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [isPlaying, setIsPlaying] = useState(false);
+
+  const handleMouseEnter = () => {
+    if (videoRef.current) {
+      videoRef.current.play();
+      setIsPlaying(true);
+    }
+  };
+
+  const handleMouseLeave = () => {
+    if (videoRef.current) {
+      videoRef.current.pause();
+      videoRef.current.currentTime = 0;
+      setIsPlaying(false);
+    }
+  };
+
+  return (
+    <div
+      className="relative overflow-hidden rounded-xl mb-6"
+      onMouseEnter={handleMouseEnter}
+      onMouseLeave={handleMouseLeave}
+    >
+      <video
+        ref={videoRef}
+        loop
+        muted
+        playsInline
+        className="w-full aspect-4/3 object-cover transition-all duration-300 hover:scale-105"
+      >
+        <source src={video} type="video/mp4" />
+      </video>
+      {/* Play icon overlay - shows when paused */}
+      <div
+        className={`absolute inset-0 flex items-center justify-center transition-opacity duration-300 ${isPlaying ? "opacity-0" : "opacity-100"}`}
+      >
+        <div className="w-14 h-14 bg-white/90 rounded-full flex items-center justify-center shadow-lg">
+          <svg
+            className="w-6 h-6 text-gray-900 ml-1"
+            fill="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path d="M8 5v14l11-7z" />
+          </svg>
+        </div>
+      </div>
+    </div>
+  );
+};
 
 const Blog = () => {
   const [isExpanded, setIsExpanded] = useState(false);
@@ -11,44 +64,44 @@ const Blog = () => {
     {
       title: "Solar Maintenance Made Easy: A Homeowner's Guide",
       category: "Tips",
-      date: "Sep 23, 2025",
-      image:
-        "https://images.unsplash.com/photo-1509391366360-2e959784a276?q=80&w=600&auto=format&fit=crop",
+      date: "Jan 18, 2026",
+      video: "/blog1.mp4",
+      type: "video",
     },
     {
       title: "Energy Max Expands to Three New Cities",
       category: "News",
-      date: "Aug 12, 2025",
-      image:
-        "https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=600&auto=format&fit=crop",
+      date: "Jan 12, 2026",
+      video: "/blog2.mp4",
+      type: "video",
     },
     {
       title: "5 Ways to Maximize Your Solar Savings",
       category: "Tips",
-      date: "Aug 5, 2025",
-      image:
-        "https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?q=80&w=600&auto=format&fit=crop",
+      date: "Jan 5, 2026",
+      video: "/blog3.mp4",
+      type: "video",
     },
     {
       title: "Understanding Solar Panel Efficiency in 2025",
       category: "Education",
-      date: "Jul 28, 2025",
-      image:
-        "https://images.unsplash.com/photo-1559302504-64aae6ca6b6d?q=80&w=600&auto=format&fit=crop",
+      date: "Dec 28, 2025",
+      video: "/blog1.mp4",
+      type: "video",
     },
     {
       title: "Government Incentives for Solar Installation",
       category: "Finance",
-      date: "Jul 15, 2025",
-      image:
-        "https://images.unsplash.com/photo-1497440001374-f26997328c1b?q=80&w=600&auto=format&fit=crop",
+      date: "Dec 15, 2025",
+      video: "/blog2.mp4",
+      type: "video",
     },
     {
       title: "The Future of Renewable Energy Storage",
       category: "Technology",
-      date: "Jul 2, 2025",
-      image:
-        "https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?q=80&w=600&auto=format&fit=crop",
+      date: "Dec 2, 2025",
+      video: "/blog3.mp4",
+      type: "video",
     },
   ];
 
@@ -108,14 +161,8 @@ const Blog = () => {
                 transition={{ duration: 0.3, delay: index * 0.1 }}
                 className="group cursor-pointer flex flex-col h-full"
               >
-                {/* Image */}
-                <div className="relative overflow-hidden mb-6">
-                  <img
-                    src={post.image}
-                    alt={post.title}
-                    className="w-full aspect-4/3 object-cover transition-all duration-300 group-hover:opacity-80 group-hover:scale-105"
-                  />
-                </div>
+                {/* Video Card */}
+                <VideoCard video={post.video} title={post.title} />
 
                 {/* Title - flex-grow to push meta to bottom */}
                 <h3 className="text-xl font-semibold text-gray-900 mb-3 leading-tight flex-grow">
@@ -132,7 +179,7 @@ const Blog = () => {
 
                   {/* Animated bottom border */}
                   <span className="absolute bottom-0 left-0 h-0.5 bg-gray-200 w-full"></span>
-                  <span className="absolute bottom-0 left-0 h-0.5 bg-blue-500 w-0 group-hover:w-full transition-all duration-500 ease-out"></span>
+                  <span className="absolute bottom-0 left-0 h-1 bg-blue-500 w-0 group-hover:w-full transition-all duration-700 ease-out"></span>
                 </div>
               </motion.article>
             ))}

@@ -1,14 +1,39 @@
 "use client";
 
+import { useState, useEffect } from "react";
+
 const Header = () => {
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 50);
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
   return (
-    <header className="absolute top-0 left-0 right-0 z-50 px-8 lg:px-16 xl:px-24 py-6">
+    <header
+      className={`fixed top-0 left-0 right-0 z-50 px-8 lg:px-16 xl:px-24 py-4 transition-all duration-300 ${
+        isScrolled ? "bg-gray-50 shadow-md" : "bg-transparent"
+      }`}
+    >
       <nav className="flex items-center justify-between">
         {/* Logo */}
         <div className="flex items-center gap-8">
           <div className="flex items-center gap-2">
-            <span className="text-white text-2xl">☰</span>
-            <span className="text-xl font-semibold text-white">Energy Max</span>
+            <span
+              className={`text-2xl transition-colors duration-300 ${isScrolled ? "text-gray-900" : "text-white"}`}
+            >
+              ☰
+            </span>
+            <span
+              className={`text-xl font-semibold transition-colors duration-300 ${isScrolled ? "text-gray-900" : "text-white"}`}
+            >
+              Energy Max
+            </span>
           </div>
 
           {/* Navigation Links */}
@@ -16,7 +41,7 @@ const Header = () => {
             <li>
               <a
                 href="#solutions"
-                className="text-white/90 hover:text-white text-sm transition-colors"
+                className={`text-sm transition-colors ${isScrolled ? "text-gray-600 hover:text-gray-900" : "text-white/90 hover:text-white"}`}
               >
                 Solutions
               </a>
@@ -24,7 +49,7 @@ const Header = () => {
             <li>
               <a
                 href="#about"
-                className="text-white/90 hover:text-white text-sm transition-colors"
+                className={`text-sm transition-colors ${isScrolled ? "text-gray-600 hover:text-gray-900" : "text-white/90 hover:text-white"}`}
               >
                 About
               </a>
@@ -32,7 +57,7 @@ const Header = () => {
             <li>
               <a
                 href="#resources"
-                className="text-white/90 hover:text-white text-sm transition-colors"
+                className={`text-sm transition-colors ${isScrolled ? "text-gray-600 hover:text-gray-900" : "text-white/90 hover:text-white"}`}
               >
                 Resources
               </a>
